@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'Élite Gastronomique | Experiência Única</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #F9E4B7;
+            --dark: #0A0A0A;
+            --dark-accent: #1A1A1A;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--dark);
+            color: #ffffff;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, h4, .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .gold-text { color: var(--gold); }
+        .gold-bg { background-color: var(--gold); }
+        .gold-border { border-color: var(--gold); }
+
+        .btn-gold {
+            background-color: var(--gold);
+            color: var(--dark);
+            transition: all 0.3s ease;
+            font-weight: 600;
+            border: 1px solid var(--gold);
+        }
+
+        .btn-gold:hover {
+            background-color: transparent;
+            color: var(--gold);
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -2px;
+            left: 0;
+            background-color: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .menu-card {
+            background: var(--dark-accent);
+            border-left: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .menu-card:hover {
+            border-left: 2px solid var(--gold);
+            transform: translateX(5px);
+        }
+
+        .hero-overlay {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7));
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--dark); }
+        ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 10px; }
+
+        .fade-in {
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-black/80 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex-shrink-0 flex items-center">
+                    <span class="text-2xl font-serif font-bold gold-text tracking-widest">L'ÉLITE</span>
+                </div>
+                <div class="hidden md:flex space-x-8 text-sm uppercase tracking-widest">
+                    <a href="#inicio" class="nav-link">Início</a>
+                    <a href="#sobre" class="nav-link">O Restaurante</a>
+                    <a href="#menu" class="nav-link">Menu</a>
+                    <a href="#galeria" class="nav-link">Galeria</a>
+                    <a href="#reservas" class="nav-link">Reservas</a>
+                    <a href="#contato" class="nav-link">Contato</a>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="gold-text">
+                        <i data-lucide="menu"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-black border-b border-white/10 p-4 space-y-4 text-center uppercase text-sm tracking-widest">
+            <a href="#inicio" class="block py-2">Início</a>
+            <a href="#sobre" class="block py-2">O Restaurante</a>
+            <a href="#menu" class="block py-2">Menu</a>
+            <a href="#reservas" class="block py-2">Reservas</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&q=80&w=2070" alt="Background Gastronomia" class="w-full h-full object-cover">
+            <div class="absolute inset-0 hero-overlay"></div>
+        </div>
+        
+        <div class="relative text-center px-4 fade-in">
+            <span class="gold-text uppercase tracking-[0.5em] text-sm mb-4 block">Bem-vindo ao extraordinário</span>
+            <h1 class="text-5xl md:text-8xl font-serif mb-8">A Arte de <br><span class="gold-text italic">Bem Comer</span></h1>
+            <div class="flex flex-col md:flex-row gap-4 justify-center mt-10">
+                <a href="#menu" class="btn-gold px-10 py-4 text-sm uppercase tracking-widest">Ver Cardápio</a>
+                <a href="#reservas" class="border border-white/30 hover:border-gold px-10 py-4 text-sm uppercase tracking-widest transition-colors backdrop-blur-sm">Reservar Mesa</a>
+            </div>
+        </div>
+
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce gold-text">
+            <i data-lucide="chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="sobre" class="py-24 bg-zinc-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?auto=format&fit=crop&q=80&w=2070" alt="Chef trabalhando" class="rounded-sm shadow-2xl">
+                    <div class="absolute -bottom-8 -right-8 bg-gold p-8 hidden lg:block">
+                        <p class="text-dark font-serif text-3xl italic">Est. 1994</p>
+                    </div>
+                </div>
+                <div>
+                    <h2 class="text-4xl font-serif mb-6">Uma Tradição em <br><span class="gold-text">Excelência Gastronômica</span></h2>
+                    <p class="text-zinc-400 leading-relaxed mb-6 text-lg">
+                        No L'Élite, acreditamos que cada refeição deve ser uma celebração dos sentidos. Nossa cozinha combina técnicas clássicas francesas com ingredientes locais sazonais da mais alta qualidade.
+                    </p>
+                    <p class="text-zinc-400 leading-relaxed mb-8">
+                        Fundado com a visão de criar um santuário para gourmets, cada detalhe — da iluminação suave à seleção meticulosa de vinhos — foi pensado para proporcionar uma noite inesquecível.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6 text-center">
+                        <div class="border border-gold/20 p-6">
+                            <h4 class="gold-text text-3xl font-serif mb-2">12</h4>
+                            <p class="text-xs uppercase tracking-widest">Prêmios Michelin</p>
+                        </div>
+                        <div class="border border-gold/20 p-6">
+                            <h4 class="gold-text text-3xl font-serif mb-2">100%</h4>
+                            <p class="text-xs uppercase tracking-widest">Ingredientes Orgânicos</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-24 bg-black">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-serif mb-4 italic text-white">Nossas Iguarias</h2>
+                <div class="w-24 h-px bg-gold mx-auto mb-8"></div>
+            </div>
+
+            <div class="space-y-16">
+                <!-- Entradas -->
+                <div>
+                    <h3 class="gold-text text-xl uppercase tracking-widest mb-10 text-center border-b border-gold/20 pb-4">Entradas</h3>
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="menu-card p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h4 class="text-lg font-serif">Tartare de Atum Bluefin</h4>
+                                <span class="gold-text font-bold">R$ 85</span>
+                            </div>
+                            <p class="text-zinc-500 text-sm">Abacate, vinagrete de yuzu e chips de raiz de lótus.</p>
+                        </div>
+                        <div class="menu-card p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h4 class="text-lg font-serif">Foie Gras Sautê</h4>
+                                <span class="gold-text font-bold">R$ 120</span>
+                            </div>
+                            <p class="text-zinc-500 text-sm">Brioche artesanal, redução de figos e vinho do porto.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pratos Principais -->
+                <div>
+                    <h3 class="gold-text text-xl uppercase tracking-widest mb-10 text-center border-b border-gold/20 pb-4">Pratos Principais</h3>
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="menu-card p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h4 class="text-lg font-serif">Filé Mignon à L'Élite</h4>
+                                <span class="gold-text font-bold">R$ 165</span>
+                            </div>
+                            <p class="text-zinc-500 text-sm">Crosta de ervas, aligot de batatas e molho bordelaise.</p>
+                        </div>
+                        <div class="menu-card p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h4 class="text-lg font-serif">Lagosta Thermidor</h4>
+                                <span class="gold-text font-bold">R$ 210</span>
+                            </div>
+                            <p class="text-zinc-500 text-sm">Flambada no cognac, creme de cogumelos e arroz basmati selvagem.</p>
+                        </div>
+                        <div class="menu-card p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h4 class="text-lg font-serif">Risotto de Trufas Negras</h4>
+                                <span class="gold-text font-bold">R$ 145</span>
+                            </div>
+                            <p class="text-zinc-500 text-sm">Arroz carnaroli, lascas de trufas frescas e parmesão 24 meses.</p>
+                        </div>
+                        <div class="menu-card p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h4 class="text-lg font-serif">Pato ao Molho de Laranja</h4>
+                                <span class="gold-text font-bold">R$ 155</span>
+                            </div>
+                            <p class="text-zinc-500 text-sm">Confit de pato, purê de abóbora cabotiá e mel cítrico.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-16 text-center">
+                <button class="border border-gold text-gold hover:bg-gold hover:text-dark px-12 py-3 transition-all duration-300 uppercase text-xs tracking-[0.3em]">Cardápio Completo (PDF)</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="galeria" class="py-12 bg-zinc-950 overflow-hidden">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="h-64 overflow-hidden group">
+                <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&q=80&w=800" alt="Prato 1" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500 scale-100 group-hover:scale-110">
+            </div>
+            <div class="h-64 overflow-hidden group">
+                <img src="https://images.unsplash.com/photo-1550966842-2849a22027e9?auto=format&fit=crop&q=80&w=800" alt="Interior" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500 scale-100 group-hover:scale-110">
+            </div>
+            <div class="h-64 overflow-hidden group">
+                <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&q=80&w=800" alt="Vinho" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500 scale-100 group-hover:scale-110">
+            </div>
+            <div class="h-64 overflow-hidden group">
+                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&q=80&w=800" alt="Evento" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500 scale-100 group-hover:scale-110">
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservations Section -->
+    <section id="reservas" class="py-24 bg-black relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-zinc-900/50 p-8 md:p-16 border border-gold/10 backdrop-blur-sm">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-serif mb-4">Reserve sua Mesa</h2>
+                    <p class="text-zinc-500">Momentos especiais pedem um lugar especial.</p>
+                </div>
+                
+                <form id="reservationForm" class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest text-zinc-500 mb-2">Nome Completo</label>
+                            <input type="text" required class="w-full bg-transparent border-b border-white/20 py-2 focus:border-gold outline-none transition-colors">
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest text-zinc-500 mb-2">E-mail</label>
+                            <input type="email" required class="w-full bg-transparent border-b border-white/20 py-2 focus:border-gold outline-none transition-colors">
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest text-zinc-500 mb-2">Data</label>
+                            <input type="date" required class="w-full bg-transparent border-b border-white/20 py-2 focus:border-gold outline-none transition-colors">
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest text-zinc-500 mb-2">Pessoas</label>
+                            <select class="w-full bg-transparent border-b border-white/20 py-2 focus:border-gold outline-none transition-colors">
+                                <option class="bg-zinc-900">2 Pessoas</option>
+                                <option class="bg-zinc-900">3 Pessoas</option>
+                                <option class="bg-zinc-900">4 Pessoas</option>
+                                <option class="bg-zinc-900">5+ Pessoas</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest text-zinc-500 mb-2">Observações Especiais</label>
+                        <textarea rows="3" class="w-full bg-transparent border-b border-white/20 py-2 focus:border-gold outline-none transition-colors resize-none"></textarea>
+                    </div>
+                    <div class="text-center pt-6">
+                        <button type="submit" class="btn-gold px-16 py-4 uppercase tracking-[0.2em] text-sm">Confirmar Reserva</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Footer -->
+    <footer id="contato" class="bg-black pt-24 pb-12 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-16 mb-20">
+                <div>
+                    <h3 class="font-serif text-2xl mb-8">L'Élite</h3>
+                    <p class="text-zinc-500 mb-8 leading-relaxed">Onde a sofisticação encontra o paladar. Uma jornada gastronômica que redefine o luxo em cada detalhe.</p>
+                    <div class="flex space-x-6">
+                        <a href="#" class="hover:text-gold transition-colors"><i data-lucide="instagram"></i></a>
+                        <a href="#" class="hover:text-gold transition-colors"><i data-lucide="facebook"></i></a>
+                        <a href="#" class="hover:text-gold transition-colors"><i data-lucide="twitter"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="uppercase tracking-widest text-sm gold-text mb-8">Onde Estamos</h4>
+                    <p class="text-zinc-500 mb-2">Av. Atlântica, 1000 - Copacabana</p>
+                    <p class="text-zinc-500 mb-6">Rio de Janeiro, RJ</p>
+                    <p class="text-zinc-300"><i data-lucide="phone" class="inline-block w-4 mr-2 text-gold"></i> (21) 3344-5566</p>
+                    <p class="text-zinc-300 mt-2"><i data-lucide="mail" class="inline-block w-4 mr-2 text-gold"></i> contato@lelite.com.br</p>
+                </div>
+                <div>
+                    <h4 class="uppercase tracking-widest text-sm gold-text mb-8">Horários</h4>
+                    <ul class="text-zinc-500 space-y-4">
+                        <li class="flex justify-between border-b border-white/5 pb-2">
+                            <span>Segunda - Quinta</span>
+                            <span>19:00 - 00:00</span>
+                        </li>
+                        <li class="flex justify-between border-b border-white/5 pb-2">
+                            <span>Sexta - Sábado</span>
+                            <span>19:00 - 01:30</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span>Domingo</span>
+                            <span>12:00 - 17:00</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center pt-12 border-t border-white/5">
+                <p class="text-xs text-zinc-600 uppercase tracking-widest">&copy; 2024 L'Élite Gastronomique. Desenvolvido para Leads Premium.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Modal (Custom) -->
+    <div id="successModal" class="fixed inset-0 z-[100] flex items-center justify-center hidden">
+        <div class="absolute inset-0 bg-black/90 backdrop-blur-sm"></div>
+        <div class="relative bg-zinc-900 border border-gold p-12 text-center max-w-sm mx-4">
+            <div class="w-16 h-16 bg-gold rounded-full flex items-center justify-center mx-auto mb-6">
+                <i data-lucide="check" class="text-dark w-10 h-10"></i>
+            </div>
+            <h3 class="text-2xl font-serif mb-4">Reserva Recebida</h3>
+            <p class="text-zinc-400 mb-8">Agradecemos sua preferência. Em breve você receberá um e-mail de confirmação.</p>
+            <button onclick="closeModal()" class="btn-gold w-full py-3 uppercase text-xs tracking-widest">Fechar</button>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on click
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Form Handling
+        const form = document.getElementById('reservationForm');
+        const modal = document.getElementById('successModal');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            // Simular envio
+            const btn = form.querySelector('button');
+            const originalText = btn.innerText;
+            btn.innerText = "PROCESSANDO...";
+            btn.disabled = true;
+
+            setTimeout(() => {
+                modal.classList.remove('hidden');
+                form.reset();
+                btn.innerText = originalText;
+                btn.disabled = false;
+            }, 1500);
+        });
+
+        function closeModal() {
+            modal.classList.add('hidden');
+        }
+
+        // Header Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.classList.add('bg-black');
+            } else {
+                nav.classList.remove('bg-black');
+            }
+        });
+    </script>
+</body>
+</html>
